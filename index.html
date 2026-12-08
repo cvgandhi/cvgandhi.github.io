@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Chinmay Gandhi — Senior Engineering Manager at Meta. Machine learning systems, incident response, observability, and privacy engineering." />
+<link rel="icon" href="data:," />
+<title>Chinmay Gandhi — Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --bg-elev:#ffffff;
+    --ink:#0f172a;
+    --ink-2:#1e293b;
+    --muted:#64748b;
+    --muted-2:#94a3b8;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --accent:#1e40af;
+    --accent-bright:#2563eb;
+    --accent-soft:#eff6ff;
+    --chip:#f1f5f9;
+    --nav-bg:rgba(246,247,249,.88);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0e14;
+      --bg-elev:#11161f;
+      --ink:#f1f5f9;
+      --ink-2:#e2e8f0;
+      --muted:#94a3b8;
+      --muted-2:#64748b;
+      --line:#1e293b;
+      --line-strong:#334155;
+      --accent:#93c5fd;
+      --accent-bright:#60a5fa;
+      --accent-soft:#172554;
+      --chip:#1e293b;
+      --nav-bg:rgba(10,14,20,.88);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"DM Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline; text-underline-offset:3px}
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+
+  /* Nav */
+  .nav{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:var(--nav-bg);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:920px; margin:0 auto; padding:0 24px;
+    height:60px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{font-weight:700; letter-spacing:-.02em; font-size:15px; color:var(--ink); display:flex; align-items:center; gap:10px; white-space:nowrap}
+  .brand-mark{
+    width:32px; height:32px; border-radius:9px; background:var(--ink); color:var(--bg);
+    display:grid; place-items:center; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:600; letter-spacing:.02em; flex-shrink:0;
+  }
+  @media (prefers-color-scheme: dark){ .brand-mark{background:#f1f5f9; color:#0a0e14} }
+  .nav-links{display:flex; gap:4px; flex-wrap:nowrap; justify-content:flex-end}
+  .nav-links a{
+    color:var(--muted); font-size:13.5px; font-weight:500; padding:8px 10px; border-radius:8px; min-height:36px; display:inline-flex; align-items:center; white-space:nowrap;
+  }
+  .nav-links a:hover{color:var(--ink); background:var(--chip); text-decoration:none}
+  @media (max-width:640px){
+    .nav-inner{padding:0 14px; height:56px}
+    .brand{font-size:14px; gap:8px}
+    .brand-mark{width:28px; height:28px; border-radius:7px}
+    .nav-links{gap:0}
+    .nav-links a{font-size:12.5px; padding:6px 7px}
+    .nav-links a[href="#about"], .nav-links a[href="#focus"]{display:none}
+  }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px}
+
+  /* Hero */
+  .hero{padding:56px 0 8px}
+  .hero-top{display:grid; grid-template-columns:1.55fr .95fr; gap:40px; align-items:start}
+  @media (max-width:720px){ .hero-top{grid-template-columns:1fr; gap:28px} .hero{padding-top:36px} }
+
+  .status{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); border:1px solid var(--line); background:var(--bg-elev);
+    padding:6px 10px; border-radius:999px; margin-bottom:20px;
+  }
+  .status i{width:7px; height:7px; border-radius:50%; background:#22c55e; display:block; box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+
+  h1{
+    font-family:"DM Serif Display", Georgia, serif;
+    font-weight:400; font-size:clamp(48px, 7vw, 72px); line-height:.95; letter-spacing:-.02em;
+    margin:0 0 14px; color:var(--ink);
+  }
+  h1 em{font-style:italic; color:var(--accent-bright)}
+  .role{font-size:19px; line-height:1.4; color:var(--ink-2); font-weight:500; margin:0 0 16px; max-width:560px}
+  .role strong{font-weight:700}
+  .bio{font-size:16.5px; line-height:1.7; color:var(--muted); margin:0 0 24px; max-width:580px}
+  .bio strong{color:var(--ink-2); font-weight:600}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 16px; border-radius:999px;
+    font-size:14px; font-weight:600; border:1px solid var(--line-strong); background:var(--bg-elev); color:var(--ink);
+  }
+  .btn:hover{text-decoration:none; border-color:var(--ink)}
+  .btn-primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#f1f5f9; color:#0a0e14; border-color:#f1f5f9} }
+  .btn-primary:hover{opacity:.92}
+  .btn small{font-family:"JetBrains Mono",monospace; font-weight:500; font-size:12px; opacity:.75}
+
+  /* Profile card */
+  .profile-card{
+    background:var(--bg-elev); border:1px solid var(--line); border-radius:18px; padding:22px;
+  }
+  .profile-card h2{font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-family:"JetBrains Mono",monospace; color:var(--muted); margin:0 0 16px; font-weight:500}
+  .fact{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid var(--line); font-size:14px}
+  .fact:first-of-type{border-top:none; padding-top:0}
+  .fact dt{color:var(--muted); flex-shrink:0}
+  .fact dd{margin:0; font-weight:600; text-align:right; color:var(--ink)}
+  .fact dd a{font-weight:600}
+  .email-line{
+    margin-top:16px; background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+  }
+  .email-line label{font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-family:"JetBrains Mono",monospace; color:var(--muted); display:block; margin-bottom:2px}
+  .email-line a{font-weight:700; font-size:14.5px; word-break:break-all}
+  .copy-row{display:flex; gap:8px; margin-top:12px}
+  .copy-btn{
+    flex:1; min-height:40px; border-radius:10px; border:1px solid var(--line-strong); background:var(--bg-elev); color:var(--ink);
+    font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; padding:8px 12px;
+  }
+  .copy-btn:active{transform:scale(.98)}
+  .copy-note{font-size:12px; color:var(--muted); text-align:center; min-height:18px; margin-top:6px}
+
+  /* Sections */
+  section{padding:36px 0 8px}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-top:1px solid var(--line-strong); padding-top:28px; margin-bottom:20px}
+  .section-head h2{font-family:"DM Serif Display",Georgia,serif; font-weight:400; font-size:28px; letter-spacing:-.01em; margin:0; line-height:1}
+  .section-head span{font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px 40px}
+  @media (max-width:640px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid p{margin:0; color:var(--muted); font-size:15.5px; line-height:1.75}
+  .about-grid p strong{color:var(--ink)}
+
+  .interests{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .tag{font-size:13px; font-weight:500; padding:7px 12px; border-radius:999px; background:var(--chip); color:var(--ink-2); border:1px solid var(--line); min-height:36px; display:inline-flex; align-items:center}
+
+  /* Focus list — numbered, not cards */
+  .focus-list{border-top:1px solid var(--line)}
+  .focus-item{display:grid; grid-template-columns:52px 1fr; gap:16px; padding:20px 0; border-bottom:1px solid var(--line)}
+  .focus-num{font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--accent-bright); font-weight:600; padding-top:3px}
+  .focus-item h3{margin:0 0 6px; font-size:17px; letter-spacing:-.01em}
+  .focus-item p{margin:0; color:var(--muted); font-size:15px; line-height:1.65; max-width:640px}
+  .focus-item p + p{margin-top:6px}
+  .focus-meta{font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--muted); margin-top:8px; letter-spacing:.02em}
+
+  /* Timeline */
+  .timeline{position:relative}
+  .job{display:grid; grid-template-columns:150px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:none}
+  @media (max-width:600px){ .job{grid-template-columns:1fr; gap:4px} }
+  .job-date{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--muted); line-height:1.5; padding-top:2px}
+  .job h3{margin:0; font-size:16px}
+  .job h3 span{font-weight:500; color:var(--muted)}
+  .job .org{font-size:14px; font-weight:600; color:var(--accent-bright); margin:1px 0 6px}
+  .job p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.65; max-width:620px}
+  .job ul{margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.65}
+  .job li::marker{color:var(--line-strong)}
+
+  /* Publications / links */
+  .pub{padding:16px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; align-items:flex-start}
+  .pub:last-child{border-bottom:none}
+  .pub h3{margin:0 0 4px; font-size:15.5px}
+  .pub p{margin:0; color:var(--muted); font-size:14px; line-height:1.6}
+  .pub a{font-size:13px; font-weight:600; white-space:nowrap; margin-top:2px; display:inline-flex; min-height:36px; align-items:center}
+
+  .links-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  @media (max-width:560px){ .links-grid{grid-template-columns:1fr} }
+  .link-card{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--bg-elev); border:1px solid var(--line); border-radius:14px; padding:16px 18px; color:var(--ink); min-height:64px;
+  }
+  .link-card:hover{border-color:var(--line-strong); text-decoration:none}
+  .link-card b{font-size:15px; display:block; line-height:1.2}
+  .link-card span{font-size:12.5px; color:var(--muted); font-family:"JetBrains Mono",monospace; word-break:break-all}
+  .link-card i{font-style:normal; font-size:18px; color:var(--muted)}
+
+  footer{margin-top:48px; border-top:1px solid var(--line); padding:28px 0 36px}
+  .footer-inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-start}
+  footer p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.6}
+  footer strong{color:var(--ink)}
+  .mono{font-family:"JetBrains Mono",monospace; font-size:12px}
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" style="text-decoration:none"><span class="brand-mark">CG</span> Chinmay Gandhi</a>
+    <nav class="nav-links" aria-label="Page">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#experience">Experience</a>
+      <a href="#profiles">Profiles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="status"><i></i> Menlo Park, CA &nbsp;·&nbsp; Meta</div>
+        <h1>Chinmay<br><em>Gandhi</em></h1>
+        <p class="role">Senior Engineering Manager at <strong>Meta</strong> — Monitoring &amp; Observability, Incident Response &amp; Mitigations.</p>
+        <p class="bio">I build <strong>machine learning systems</strong> that make large-scale infrastructure more reliable — and earlier, systems that gave people control over their data. For 15+ years I’ve led teams across <strong>AI-driven root-cause analysis, agentic incident response, privacy, and distributed platforms</strong>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:gandhi.cv@gmail.com">✉ &nbsp;gandhi.cv@gmail.com</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=zso1cyoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <small>↗</small></a>
+          <a class="btn" href="https://www.linkedin.com/in/cvgandhi/" target="_blank" rel="noopener">LinkedIn <small>↗</small></a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary" id="contact">
+        <h2>Profile</h2>
+        <dl style="margin:0">
+          <div class="fact"><dt>Current role</dt><dd>Senior EM, Meta</dd></div>
+          <div class="fact"><dt>Team</dt><dd>Incident Response</dd></div>
+          <div class="fact"><dt>Location</dt><dd>Menlo Park, CA</dd></div>
+          <div class="fact"><dt>Education</dt><dd>M.S. CS, Syracuse</dd></div>
+          <div class="fact"><dt>ORCID</dt><dd><a href="https://orcid.org/0009-0005-3504-4649" target="_blank" rel="noopener">0009-0005-3504-4649</a></dd></div>
+        </dl>
+        <div class="email-line">
+          <label>Email — for verification</label>
+          <a href="mailto:gandhi.cv@gmail.com">gandhi.cv@gmail.com</a>
+          <div class="copy-row">
+            <button class="copy-btn" id="copyEmail" type="button">Copy email address</button>
+          </div>
+          <div class="copy-note" id="copyNote" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head"><h2>About</h2><span>Background</span></div>
+    <div class="about-grid">
+      <p>At Meta since 2020, I first worked in <strong>Data Privacy</strong> — building Off-Facebook Activity, Privacy Center, and data de-identification systems, including work addressing FTC Order requirements on deletion and the mandated privacy program.</p>
+      <p>Since September 2022 I’ve been in <strong>Monitoring &amp; Observability</strong>, leading Incident Response and Mitigations. My teams focus on shortening the path from detection to resolution when it matters most — during severe incidents, at Meta scale.</p>
+      <p>Before Meta, I spent nine years at <strong>ADARA</strong> in Mountain View, growing from software engineer to Director of Software Engineering, where I led ads recommendation systems and distributed data-sharing platforms.</p>
+      <p>My research and review interests centre on <strong>machine learning systems</strong> — how ML and AI agents operate reliably in production, not just in papers.</p>
+    </div>
+    <div class="interests" aria-label="Research interests">
+      <span class="tag">Machine Learning Systems</span>
+      <span class="tag">Incident Response &amp; Reliability</span>
+      <span class="tag">Observability</span>
+      <span class="tag">Agentic AI</span>
+      <span class="tag">Privacy Engineering</span>
+      <span class="tag">Distributed Systems</span>
+      <span class="tag">Root Cause Analysis</span>
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section id="focus">
+    <div class="section-head"><h2>Current focus</h2><span>Meta · 2022 — Present</span></div>
+    <div class="focus-list">
+      <article class="focus-item">
+        <div class="focus-num">01</div>
+        <div>
+          <h3>Auto RCA — DrP</h3>
+          <p>Automated root-cause analysis for severe incidents. DrP helps responders move from symptoms to cause faster, using signals across Meta’s infrastructure.</p>
+          <div class="focus-meta">SEVMATE · AI AUTO RCA FOR SEVERE INCIDENTS — TEAM LEADERSHIP</div>
+        </div>
+      </article>
+      <article class="focus-item">
+        <div class="focus-num">02</div>
+        <div>
+          <h3>Agentic Incident Response — Opsmate</h3>
+          <p>Agentic systems that assist — and increasingly act — during incidents: triage, investigation, and mitigation steps with a human in the loop where judgement matters.</p>
+          <div class="focus-meta">ONCALL OPERATOR · 24×7 AUTONOMOUS AI ONCALL TEAMMATE</div>
+        </div>
+      </article>
+      <article class="focus-item">
+        <div class="focus-num">03</div>
+        <div>
+          <h3>Oncall &amp; SEV Management</h3>
+          <p>The human system around incidents: oncall health, SEV process, and tooling that brings the right human in at the right moment — and keeps responders effective, not overwhelmed.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head"><h2>Experience</h2><span>2011 — Present</span></div>
+    <div class="timeline">
+      <article class="job">
+        <div class="job-date">Aug 2020 —<br>Present</div>
+        <div>
+          <h3>Senior Engineering Manager <span>· Aug 2026 — present</span></h3>
+          <p class="org">Meta — Menlo Park, CA</p>
+          <p>Engineering Manager (2020–2026), then Senior EM. Data Privacy (2020–2022), then Monitoring &amp; Observability — Incident Response and Mitigations (2022–present).</p>
+          <ul>
+            <li>Built Off-Facebook Activity, Privacy Center, and Data De-identification</li>
+            <li>Led work for FTC Order Part III (deletion) and Part VII (privacy program)</li>
+            <li>Now leading Auto RCA, Agentic Incident Response, and Oncall / SEV management</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-date">Aug 2011 —<br>Aug 2020</div>
+        <div>
+          <h3>Director of Software Engineering</h3>
+          <p class="org">ADARA — Mountain View, CA</p>
+          <p>Joined as Software Engineer; progressed through Senior SWE and Senior Manager, Infrastructure / Head of Adara Labs, to Director (Sep 2016–Aug 2020). Led ads recommendation systems and distributed data-sharing platforms. Two patents listed on Google Scholar.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-date">Sep 2009 —<br>May 2011</div>
+        <div>
+          <h3>Graduate Assistant, ITS</h3>
+          <p class="org">Syracuse University</p>
+          <p>Built collage.syr.edu and answers.syr.edu while completing M.S. in Computer Science.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-date">Jan — May<br>2009</div>
+        <div>
+          <h3>Software Intern</h3>
+          <p class="org">ISRO — Indian Space Research Organisation</p>
+          <p>Software internship during B.Tech in Information Technology.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-head" style="margin-top:28px"><h2 style="font-size:22px">Education</h2><span>Syracuse · Ganpat</span></div>
+    <div class="timeline">
+      <article class="job">
+        <div class="job-date">2009 — 2011</div>
+        <div>
+          <h3>M.S., Computer Science</h3>
+          <p class="org">Syracuse University</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-date">2005 — 2009</div>
+        <div>
+          <h3>B.Tech, Information Technology</h3>
+          <p class="org">U. V. Patel College of Engineering, Ganpat University</p>
+          <p>IEEE activities.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-date">Certs</div>
+        <div>
+          <h3 style="font-weight:500; font-size:15px">CSPO <span>· Mar 2020</span> &nbsp;&nbsp;·&nbsp;&nbsp; Machine Learning, Coursera <span>· Sep 2016</span></h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK / PUBLICATIONS -->
+  <section>
+    <div class="section-head"><h2>Selected work</h2><span>Publications &amp; Patents</span></div>
+    <div>
+      <div class="pub">
+        <div>
+          <h3>DrP — Root-Cause Analysis Platform</h3>
+          <p>Article on Meta’s DrP root-cause analysis platform, December 2025. Co-authored with Shubham Somani, Vanish Talwar, and Madhura Parikh. Full list on Google Scholar.</p>
+        </div>
+        <a href="https://scholar.google.com/citations?user=zso1cyoAAAAJ&hl=en" target="_blank" rel="noopener">Scholar ↗</a>
+      </div>
+      <div class="pub">
+        <div>
+          <h3>Patents — ADARA</h3>
+          <p>Two patents from work at ADARA on data and advertising platforms, listed on my Google Scholar profile.</p>
+        </div>
+        <a href="https://scholar.google.com/citations?user=zso1cyoAAAAJ&hl=en" target="_blank" rel="noopener">View ↗</a>
+      </div>
+      <div class="pub">
+        <div>
+          <h3>Peer review — Machine Learning Systems</h3>
+          <p>Reviewing focused on professional peers: journals, conferences, and related venues in machine learning systems. Expertise: ML systems, incident response, observability, and privacy engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILES -->
+  <section id="profiles">
+    <div class="section-head"><h2>Profiles</h2><span>Public links</span></div>
+    <div class="links-grid">
+      <a class="link-card" href="https://scholar.google.com/citations?user=zso1cyoAAAAJ&hl=en" target="_blank" rel="noopener">
+        <div><b>Google Scholar</b><span>scholar.google.com · zso1cyoAAAAJ</span></div><i>↗</i>
+      </a>
+      <a class="link-card" href="https://www.linkedin.com/in/cvgandhi/" target="_blank" rel="noopener">
+        <div><b>LinkedIn</b><span>linkedin.com/in/cvgandhi</span></div><i>↗</i>
+      </a>
+      <a class="link-card" href="https://orcid.org/0009-0005-3504-4649" target="_blank" rel="noopener">
+        <div><b>ORCID</b><span>0009-0005-3504-4649</span></div><i>↗</i>
+      </a>
+      <a class="link-card" href="https://github.com/cvgandhi" target="_blank" rel="noopener">
+        <div><b>GitHub</b><span>github.com/cvgandhi</span></div><i>↗</i>
+      </a>
+    </div>
+    <p style="color:var(--muted); font-size:13.5px; margin-top:16px">This page is the homepage for <strong style="color:var(--ink)">Chinmay Gandhi</strong> · <a href="mailto:gandhi.cv@gmail.com">gandhi.cv@gmail.com</a> — use the Scholar, LinkedIn, and ORCID links above for OpenReview, EDAS, and other academic profiles.</p>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p><strong>Chinmay Gandhi</strong> — Senior Engineering Manager, Meta</p>
+        <p>Menlo Park, California · Machine Learning Systems</p>
+      </div>
+      <div style="text-align:right">
+        <p><a href="mailto:gandhi.cv@gmail.com">gandhi.cv@gmail.com</a></p>
+        <p class="mono">© 2026 Chinmay Gandhi</p>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copyEmail');
+    var note = document.getElementById('copyNote');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var email = 'gandhi.cv@gmail.com';
+      function done(){
+        note.textContent = 'Copied — gandhi.cv@gmail.com';
+        btn.textContent = 'Copied ✓';
+        setTimeout(function(){ btn.textContent = 'Copy email address'; note.textContent=''; }, 2200);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = email; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ note.textContent = email; }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
